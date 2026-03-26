@@ -73,7 +73,132 @@ button:hover {
   background-color: #2980b9;
 }
 
-form {
+/* NavBar */
+.navbar {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  padding: 16px 0;
+  border-bottom: 1px solid #ddd;
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 20px;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin-left: 16px;
+  text-decoration: none;
+  color: #3498db;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.nav-links a.active {
+  background-color: #3498db;
+  color: white;
+}
+
+/* Badge */
+.badge {
+  background-color: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.8rem;
+  margin-left: 4px;
+}
+
+/* Detail Page */
+.detail-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.detail-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.detail-header img {
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.nutrition-table {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.nutrition-table h3 {
+  margin-bottom: 16px;
+  color: #2c3e50;
+}
+
+/* Validation */
+.validation-error {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* Pages */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Saved items */
+.saved-item {
+  background-color: white;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saved-item h3 {
+  margin: 0;
+}
+
+.saved-item button {
+  margin-left: 8px;
+}
+
+/* Error message */
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.error-message span {
+  margin-right: 8px;
+}
+
+/* Search form */
+.search-form {
+  margin-bottom: 20px;
+}
+
+.search-input-wrap {
+  display: flex;
 }

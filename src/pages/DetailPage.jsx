@@ -11,20 +11,30 @@ function DetailPage({ saved, dispatch }) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    let cancelled = false
+
     const fetchProduct = async () => {
       try {
         const response = await axios.get(
           `https://world.openfoodfacts.org/api/v0/product/${barcode}.json`
         )
-        setProduct(response.data.product)
-        setLoading(false)
+        if (!cancelled) {
+          setProduct(response.data.product)
+          setLoading(false)
+        }
       } catch (err) {
-        setError('Could not load product details.')
-        setLoading(false)
+        if (!cancelled) {
+          setError('Could not load product details.')
+          setLoading(false)
+        }
       }
     }
 
     fetchProduct()
+
+    return () => {
+      cancelled = true
+    }
   }, [barcode])
 
   const isSaved = saved.some(p => p.code === barcode)
