@@ -16,7 +16,7 @@ function DetailPage({ saved, dispatch }) {
     const fetchProduct = async () => {
       try {
         const response = await axios.get(
-          `https://world.openfoodfacts.org/api/v0/product/${barcode}.json`
+          "https://world.openfoodfacts.org/api/v0/product/3017624010701.json"
         )
         if (!cancelled) {
           setProduct(response.data.product)
