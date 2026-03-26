@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
-function DetailPage() {
+function DetailPage({ saved, dispatch }) {
   const { barcode } = useParams()
   const navigate = useNavigate()
 
@@ -26,6 +26,16 @@ function DetailPage() {
 
     fetchProduct()
   }, [barcode])
+
+  const isSaved = saved.some(p => p.code === barcode)
+
+  const handleSaveToggle = () => {
+    if (isSaved) {
+      dispatch({ type: 'REMOVE', code: barcode })
+    } else {
+      dispatch({ type: 'ADD', product: product })
+    }
+  }
 
   if (loading) return <p>Loading product details...</p>
   if (error) return <p>{error}</p>
@@ -51,8 +61,8 @@ function DetailPage() {
         <p>Sodium: {product.nutriments?.sodium_100g} mg</p>
       </div>
 
-      <button onClick={() => {/* save this product */}}>
-        Save to My List
+      <button onClick={handleSaveToggle}>
+        {isSaved ? '★ Remove from Saved' : '☆ Save to My List'}
       </button>
     </div>
   )
